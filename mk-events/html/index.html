@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Events</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="revolverHud" class="revolver-hud hidden">
+      <div id="revolverHudText">Revolver King: 0/2</div>
+    </div>
+    <div id="revolverLeave" class="revolver-leave hidden">
+      <div class="revolver-leave-card">
+        <div class="revolver-leave-title">Leave Revolver King?</div>
+        <div class="revolver-leave-actions">
+          <button class="btn primary" id="revolverLeaveYes">Leave</button>
+          <button class="btn ghost" id="revolverLeaveNo">Stay</button>
+        </div>
+      </div>
+    </div>
+    <div id="cayoLeave" class="revolver-leave hidden">
+      <div class="revolver-leave-card">
+        <div class="revolver-leave-title">Leave Cayo Perico?</div>
+        <div class="revolver-leave-actions">
+          <button class="btn primary" id="cayoLeaveYes">Leave</button>
+          <button class="btn ghost" id="cayoLeaveNo">Stay</button>
+        </div>
+      </div>
+    </div>
+    <div id="harborEnter" class="revolver-leave hidden">
+      <div class="revolver-leave-card">
+        <div class="revolver-leave-title">Enter Harbor?</div>
+        <div class="revolver-leave-actions">
+          <button class="btn primary" id="harborEnterYes">Enter</button>
+          <button class="btn ghost" id="harborEnterNo">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <div id="worldUI" class="world-ui hidden">
+      <div class="world-panel">
+        <div class="panel-title">Money Printing Machine</div>
+        <div class="panel-desc">Press E to pick up</div>
+        <div class="panel-key">E</div>
+      </div>
+    </div>
+    <div id="placeUI" class="world-ui hidden">
+      <div class="world-panel">
+        <div class="panel-title">Place Machine</div>
+        <div class="panel-desc">Press E to place</div>
+        <div class="panel-key">E</div>
+      </div>
+    </div>
+    <div id="stealUI" class="world-ui hidden">
+      <div class="world-panel">
+        <div class="panel-title">Steal Machine</div>
+        <div class="panel-desc">Press E to steal</div>
+        <div class="panel-key">E</div>
+      </div>
+    </div>
+    <div id="cayoTimer" class="cayo-timer hidden">
+      <div class="cayo-timer-title">Outpost</div>
+      <div class="cayo-timer-value" id="cayoTimerValue">0:00</div>
+    </div>
+    <div id="harborHud" class="harbor-hud hidden">
+      <div class="harbor-title">
+        <span id="harborTitle">The Battle of the Harbor</span>
+        <span id="harborTimer" class="harbor-timer">02:00</span>
+      </div>
+      <div id="harborList" class="harbor-list"></div>
+    </div>
+    <div id="app" class="app hidden">
+      <div class="backdrop"></div>
+      <main class="panel">
+        <header class="topbar">
+          <div class="title">Events</div>
+          <button id="closeBtn" class="close" aria-label="Close">X</button>
+        </header>
+        <section class="filters">
+          <button class="chip active">All</button>
+          <button class="chip">Server Events</button>
+          <button class="chip">From Players</button>
+          <button class="chip">Family</button>
+          <button class="chip">Organisational</button>
+        </section>
+        <section class="grid">
+          <article class="card" id="eventCardCayo">
+            <div class="card-image">
+              <img src="img/airdrop.svg" alt="Cayo Perico" />
+              <div class="card-title" id="eventTitleCayo">Seizure of outposts on Cayo Perico</div>
+            </div>
+            <div class="card-footer">
+              <span class="label" id="eventLabelCayo">Start of the event</span>
+              <span class="timer" id="eventTimerCayo">0 h 0 m 10 s</span>
+            </div>
+          </article>
+          <article class="card" id="eventCardHarbor">
+            <div class="card-image">
+              <img src="img/airdrop.svg" alt="Harbor attack" />
+              <div class="card-title" id="eventTitleHarbor">Harbor attack</div>
+            </div>
+            <div class="card-footer">
+              <span class="label" id="eventLabelHarbor">Start of the event</span>
+              <span class="timer" id="eventTimerHarbor">0 h 0 m 30 s</span>
+            </div>
+          </article>
+          <article class="card" id="eventCard">
+            <div class="card-image">
+              <img src="img/airdrop.svg" alt="Airdrop" />
+              <div class="card-title" id="eventTitle">Airdrop</div>
+            </div>
+            <div class="card-footer">
+              <span class="label" id="eventLabel">Start of the event</span>
+              <span class="timer" id="eventTimer">0 h 10 m</span>
+            </div>
+          </article>
+          <article class="card" id="eventCardMoney">
+            <div class="card-image">
+              <img src="img/airdrop.svg" alt="Money Printing Machine" />
+              <div class="card-title" id="eventTitleMoney">Capture of the money printing machine</div>
+            </div>
+            <div class="card-footer">
+              <span class="label" id="eventLabelMoney">Start of the event</span>
+              <span class="timer" id="eventTimerMoney">0 h 0 m 30 s</span>
+            </div>
+          </article>
+          <article class="card" id="eventCardBusiness">
+            <div class="card-image">
+              <img src="img/airdrop.svg" alt="War for business" id="eventImageBusiness" />
+              <div class="card-title" id="eventTitleBusiness">War for business</div>
+              <div class="card-subtitle" id="eventLocationBusiness">Location</div>
+            </div>
+            <div class="card-footer">
+              <span class="label" id="eventLabelBusiness">Start of the event</span>
+              <span class="timer" id="eventTimerBusiness">0 h 0 m 30 s</span>
+            </div>
+          </article>
+          <article class="card" id="eventCardRacer">
+            <div class="card-image">
+              <img src="img/airdrop.svg" alt="The Mad Racer" />
+              <div class="card-title" id="eventTitleRacer">The Mad Racer</div>
+            </div>
+            <div class="card-footer">
+              <span class="label" id="eventLabelRacer">Start of the event</span>
+              <span class="timer" id="eventTimerRacer">0 h 0 m 40 s</span>
+            </div>
+          </article>
+          <article class="card" id="eventCardRevolver">
+            <div class="card-image">
+              <img src="img/airdrop.svg" alt="Revolver King" />
+              <div class="card-title" id="eventTitleRevolver">Revolver King</div>
+            </div>
+            <div class="card-footer">
+              <span class="label" id="eventLabelRevolver">Start of the event</span>
+              <span class="timer" id="eventTimerRevolver">0 h 0 m 30 s</span>
+            </div>
+          </article>
+        </section>
+        <section id="actionModal" class="modal hidden">
+          <div class="modal-card">
+            <div class="modal-title" id="modalTitle">Airdrop</div>
+            <div class="modal-meta">
+              <div class="modal-images">
+                <img id="modalBusinessImage" class="modal-image" src="img/airdrop.svg" alt="Business" />
+                <img id="modalLocationImage" class="modal-image" src="img/airdrop.svg" alt="Location" />
+              </div>
+              <div class="modal-info">
+                <div id="modalLocationTitle" class="modal-info-line">Location:</div>
+              </div>
+            </div>
+            <div class="modal-actions">
+              <button class="btn primary" id="setWaypointBtn">Join</button>
+              <button class="btn ghost" id="closeModalBtn">Close</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
